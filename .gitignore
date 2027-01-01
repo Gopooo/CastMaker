@@ -1,0 +1,17 @@
+# Never publish: the game, and what CastMaker takes from it
+*.apk
+*.obb
+*.xapk
+*.ipa
+*.slq
+*.shq
+*.sab
+frames.zip
+theme.zip
+realms.zip
+data.json
+texts.json
+# Built
+*.exe
+app.res
+reference-assemblies/

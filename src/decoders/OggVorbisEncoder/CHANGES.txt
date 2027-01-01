@@ -1,0 +1,5 @@
+.NET Ogg Vorbis Encoder 1.2.3, github.com/SteveLillis/.NET-Ogg-Vorbis-Encoder, MIT. Changed here:
+- written for C# 7 and .NET Framework without System.Memory (Span.cs);
+- ProcessingState: the buffer starts at the middle of the first window, as in libvorbis (the first 1024 samples were lost);
+- Residue44High_Coupled: the values of libvorbis.
+Stereo gives the same result as libvorbis. One channel does not (bug of the original at 32 kHz and more): always encode two.
