@@ -220,7 +220,8 @@ namespace CardStudio
             if (name == "dark" || name == "light") p = Data.Image("tex/icon_" + name + ".png", true);
             else if (Data.Sprites.TryGetValue(name, out s))
             {
-                Picture all = Data.Image("tex/atlas.png", true); int k = all.W / 256;
+                // The places are written for a picture of 256, or of 512 when the APK was made with the iPad version
+                Picture all = Data.Image("tex/atlas.png", true); int side = 256; foreach (Sprite o in Data.Sprites.Values) while (side < Math.Max(o.X + o.W, o.Y + o.H)) side *= 2; int k = Math.Max(1, all.W / side); if (all.W < side) return;
                 p = new Picture { W = (s.W + s.L + s.R) * k, H = (s.H + s.T + s.B) * k }; p.Data = new byte[p.W * p.H * 4];
                 for (int y = 0; y < s.H * k; y++) Buffer.BlockCopy(all.Data, ((s.Y * k + y) * all.W + s.X * k) * 4, p.Data, ((s.T * k + y) * p.W + s.L * k) * 4, s.W * k * 4);
             }

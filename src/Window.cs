@@ -11,8 +11,8 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("CastMaker")]
 [assembly: AssemblyProduct("CastMaker")]
 [assembly: AssemblyDescription("Makes your own cards for Skylanders Battlecast, as a .zip for the Mods menu of BattleREcast")]
-[assembly: AssemblyVersion("2.9.0.0")]
-[assembly: AssemblyFileVersion("2.9.0.0")]
+[assembly: AssemblyVersion("2.9.1.0")]
+[assembly: AssemblyFileVersion("2.9.1.0")]
 [assembly: TargetFramework(".NETFramework,Version=v4.6.1", FrameworkDisplayName = ".NET Framework 4.6.1")]
 
 namespace BattlecastMaker
@@ -417,7 +417,7 @@ namespace BattlecastMaker
             System.Threading.ThreadPool.QueueUserWorkItem(delegate
             {
                 Bitmap b;
-                try { b = CardStudio.Painter.Make(c, size); } catch (Exception) { return; }
+                try { b = CardStudio.Painter.Make(c, size); } catch (Exception e) { string wrong = e.Message; try { BeginInvoke((Action)delegate { if (mine == turn) Tell("The card cannot be drawn: " + wrong, Skin.Red); }); } catch (InvalidOperationException) { } return; }
                 try { BeginInvoke((Action)delegate { if (mine != turn) { b.Dispose(); return; } Bitmap old = preview.Real; preview.Real = b; preview.Invalidate(); if (old != null) old.Dispose(); }); }
                 catch (InvalidOperationException) { }           // the window is closing
             });
